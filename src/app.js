@@ -1,0 +1,194 @@
+// ============================================================
+// Copyright (c) 2026 y49uil4r. All Rights Reserved.
+// Code licensed under MIT.
+// ============================================================
+
+// ============================================================
+// Centralized ecosystem configuration with status
+// ============================================================
+const ecosystem = [
+    { domain: 'me.y49uil4r.com', name: 'Personal Website', status: 'planning' },
+    { domain: 'port.y49uil4r.dev', name: 'Portfolio', status: 'planning' },
+    { domain: 'books.y49uil4r.dev', name: 'Books Library', status: 'in-progress' },
+    { domain: 'web.lab-loc.dev', name: 'Our LAB [ LAB.LOCAL ]', status: 'in-progress' },
+    { domain: 'status.lab-loc.dev', name: 'Status Dashboard', status: 'in-review' }
+];
+
+// ============================================================
+// Status configuration
+// ============================================================
+const statusConfig = {
+    'planning': {
+        label: 'Planning',
+        icon: 'drafting-compass',
+        badgeBg: 'bg-slate-100',
+        badgeText: 'text-slate-700',
+        dot: 'bg-slate-500',
+        dotPing: 'bg-slate-400',
+        iconBg: 'bg-slate-200',
+        iconColor: 'text-slate-400',
+        title: 'Service not yet available',
+        description: 'This service is currently in planning. It will be announced when it is ready.',
+        cta: 'Explore the hub',
+        ctaLink: 'https://y49uil4r.com',
+        ctaBg: 'bg-slate-700 hover:bg-slate-800',
+        ctaShadow: 'shadow-slate-500/20',
+        linkColor: 'text-slate-400 hover:text-slate-700',
+        licenseColor: 'text-slate-400 hover:text-slate-700'
+    },
+    'in-progress': {
+        label: 'In Progress',
+        icon: 'hammer',
+        badgeBg: 'bg-amber-50',
+        badgeText: 'text-amber-700',
+        dot: 'bg-amber-500',
+        dotPing: 'bg-amber-400',
+        iconBg: 'bg-amber-50',
+        iconColor: 'text-amber-600',
+        title: 'Service under construction',
+        description: 'This service is being built. It will be available when it reaches production quality.',
+        cta: 'Explore the hub',
+        ctaLink: 'https://y49uil4r.com',
+        ctaBg: 'bg-amber-600 hover:bg-amber-700',
+        ctaShadow: 'shadow-amber-500/20',
+        linkColor: 'text-slate-400 hover:text-amber-600',
+        licenseColor: 'text-slate-400 hover:text-amber-600'
+    },
+    'in-review': {
+        label: 'In Review',
+        icon: 'eye',
+        badgeBg: 'bg-blue-50',
+        badgeText: 'text-blue-700',
+        dot: 'bg-blue-500',
+        dotPing: 'bg-blue-400',
+        iconBg: 'bg-blue-50',
+        iconColor: 'text-blue-600',
+        title: 'Service in final review',
+        description: 'This service is built and being validated before public release.',
+        cta: 'Explore the hub',
+        ctaLink: 'https://y49uil4r.com',
+        ctaBg: 'bg-blue-600 hover:bg-blue-700',
+        ctaShadow: 'shadow-blue-500/20',
+        linkColor: 'text-slate-400 hover:text-blue-600',
+        licenseColor: 'text-slate-400 hover:text-blue-600'
+    },
+    'beta': {
+        label: 'Beta',
+        icon: 'flask-conical',
+        badgeBg: 'bg-violet-50',
+        badgeText: 'text-violet-700',
+        dot: 'bg-violet-500',
+        dotPing: 'bg-violet-400',
+        iconBg: 'bg-violet-50',
+        iconColor: 'text-violet-600',
+        title: 'Service in beta',
+        description: 'This service is available in beta. Use it with caution.',
+        cta: 'Open beta',
+        ctaLink: null,
+        ctaBg: 'bg-violet-600 hover:bg-violet-700',
+        ctaShadow: 'shadow-violet-500/20',
+        linkColor: 'text-slate-400 hover:text-violet-600',
+        licenseColor: 'text-slate-400 hover:text-violet-600'
+    },
+    'live': {
+        label: 'Live',
+        icon: 'check-circle',
+        badgeBg: 'bg-emerald-50',
+        badgeText: 'text-emerald-700',
+        dot: 'bg-emerald-500',
+        dotPing: 'bg-emerald-400',
+        iconBg: 'bg-emerald-50',
+        iconColor: 'text-emerald-600',
+        title: 'Service is live',
+        description: 'This service is available. Visit it below.',
+        cta: 'Open service',
+        ctaLink: null,
+        ctaBg: 'bg-emerald-600 hover:bg-emerald-700',
+        ctaShadow: 'shadow-emerald-500/20',
+        linkColor: 'text-slate-400 hover:text-emerald-600',
+        licenseColor: 'text-slate-400 hover:text-emerald-600'
+    },
+    'deprecated': {
+        label: 'Deprecated',
+        icon: 'archive',
+        badgeBg: 'bg-rose-50',
+        badgeText: 'text-rose-700',
+        dot: 'bg-rose-500',
+        dotPing: 'bg-rose-400',
+        iconBg: 'bg-rose-50',
+        iconColor: 'text-rose-600',
+        title: 'Service deprecated',
+        description: 'This service has been retired. It is no longer maintained or available.',
+        cta: 'Explore the hub',
+        ctaLink: 'https://y49uil4r.com',
+        ctaBg: 'bg-rose-600 hover:bg-rose-700',
+        ctaShadow: 'shadow-rose-500/20',
+        linkColor: 'text-slate-400 hover:text-rose-600',
+        licenseColor: 'text-slate-400 hover:text-rose-600'
+    }
+};
+
+// ============================================================
+// Detect current service
+// ============================================================
+const currentHost = window.location.hostname;
+
+const currentService = ecosystem.find(s =>
+    currentHost === s.domain || currentHost.endsWith('.' + s.domain)
+) || {
+    domain: currentHost,
+    name: 'Service',
+    status: 'planning'
+};
+
+// ============================================================
+// Apply status configuration
+// ============================================================
+const config = statusConfig[currentService.status] || statusConfig['planning'];
+
+// Badge
+const badge = document.getElementById('status-badge');
+badge.className = `inline-flex items-center gap-2 px-2.5 py-1 mb-12 text-[10px] font-bold tracking-[0.2em] uppercase rounded-md ${config.badgeBg} ${config.badgeText}`;
+
+// Dot
+document.getElementById('status-dot-ping').className = `animate-ping absolute inline-flex h-full w-full rounded-full ${config.dotPing} opacity-75`;
+document.getElementById('status-dot').className = `relative inline-flex rounded-full h-2 w-2 ${config.dot}`;
+
+// Label
+document.getElementById('status-label').innerText = config.label;
+
+// Icon
+document.getElementById('status-icon').className = `w-24 h-24 rounded-full flex items-center justify-center ${config.iconBg}`;
+const iconElement = document.getElementById('status-icon-element');
+iconElement.setAttribute('data-lucide', config.icon);
+iconElement.className = `w-12 h-12 ${config.iconColor}`;
+
+// Title
+document.getElementById('service-title').innerText = config.title;
+
+// Description
+document.getElementById('service-description').innerText = config.description;
+
+// CTA
+const ctaLink = document.getElementById('cta-link');
+ctaLink.className = `inline-flex items-center justify-center gap-2 text-white text-sm font-bold px-8 py-3 rounded-lg shadow-md transition-all mb-6 ${config.ctaBg} ${config.ctaShadow}`;
+document.getElementById('cta-text').innerText = config.cta;
+ctaLink.href = config.ctaLink || `https://${currentService.domain}`;
+
+// Report link
+document.getElementById('report-link').className = `inline-flex items-center gap-2 text-xs transition-colors ${config.linkColor}`;
+
+// License links
+document.getElementById('license-link').className = `transition-colors ${config.licenseColor}`;
+document.getElementById('license-content-link').className = `transition-colors ${config.licenseColor}`;
+
+// Domain
+document.getElementById('service-domain').innerText = currentHost;
+
+// Page title
+document.getElementById('page-title').innerText = `${currentService.name} [ ${config.label} ]`;
+
+// ============================================================
+// Initialize Lucide icons
+// ============================================================
+lucide.createIcons();

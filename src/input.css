@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SOURCES
+   Tailwind escanea estos archivos para generar el CSS.
+   ============================================================ */
+
+@source "../*.html";
+@source "../src/**/*.js";
+
+/* ============================================================
+   CUSTOM STYLES
+   ============================================================ */
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}

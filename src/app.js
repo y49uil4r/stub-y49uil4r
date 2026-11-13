@@ -10,9 +10,23 @@ const ecosystem = [
     { domain: 'me.y49uil4r.com', name: 'Personal Website', status: 'planning' },
     { domain: 'port.y49uil4r.dev', name: 'Portfolio', status: 'planning' },
     { domain: 'books.y49uil4r.dev', name: 'Books Library', status: 'in-progress' },
-    { domain: 'web.lab-loc.dev', name: 'Our LAB [ LAB.LOCAL ]', status: 'in-progress' },
+    { domain: 'lab.y49uil4r.dev', name: 'Experiments', status: 'in-progress' },
     { domain: 'status.lab-loc.dev', name: 'Status Dashboard', status: 'in-review' }
 ];
+
+// ============================================================
+// Root hub domains (hub lives at the apex of each)
+// ============================================================
+const hubDomains = {
+    'y49uil4r.com': {
+        hub:   '/', // <-- AJUSTADO: Ruta relativa a la raíz del dominio
+        email: 'hello@y49uil4r.com'
+    },
+    'y49uil4r.dev': {
+        hub:   '/', // <-- AJUSTADO: Ruta relativa a la raíz del dominio
+        email: 'hello@y49uil4r.dev'
+    }
+};
 
 // ============================================================
 // Status configuration
@@ -30,7 +44,7 @@ const statusConfig = {
         title: 'Service not yet available',
         description: 'This service is currently in planning. It will be announced when it is ready.',
         cta: 'Explore the hub',
-        ctaLink: 'https://y49uil4r.com',
+        ctaLink: null,
         ctaBg: 'bg-slate-700 hover:bg-slate-800',
         ctaShadow: 'shadow-slate-500/20',
         linkColor: 'text-slate-400 hover:text-slate-700',
@@ -48,7 +62,7 @@ const statusConfig = {
         title: 'Service under construction',
         description: 'This service is being built. It will be available when it reaches production quality.',
         cta: 'Explore the hub',
-        ctaLink: 'https://y49uil4r.com',
+        ctaLink: null,
         ctaBg: 'bg-amber-600 hover:bg-amber-700',
         ctaShadow: 'shadow-amber-500/20',
         linkColor: 'text-slate-400 hover:text-amber-600',
@@ -66,7 +80,7 @@ const statusConfig = {
         title: 'Service in final review',
         description: 'This service is built and being validated before public release.',
         cta: 'Explore the hub',
-        ctaLink: 'https://y49uil4r.com',
+        ctaLink: null,
         ctaBg: 'bg-blue-600 hover:bg-blue-700',
         ctaShadow: 'shadow-blue-500/20',
         linkColor: 'text-slate-400 hover:text-blue-600',
@@ -120,7 +134,7 @@ const statusConfig = {
         title: 'Service deprecated',
         description: 'This service has been retired. It is no longer maintained or available.',
         cta: 'Explore the hub',
-        ctaLink: 'https://y49uil4r.com',
+        ctaLink: null,
         ctaBg: 'bg-rose-600 hover:bg-rose-700',
         ctaShadow: 'shadow-rose-500/20',
         linkColor: 'text-slate-400 hover:text-rose-600',
@@ -139,6 +153,26 @@ const currentService = ecosystem.find(s =>
     domain: currentHost,
     name: 'Service',
     status: 'planning'
+};
+
+// ============================================================
+// Detect which root hub we're served under
+// ============================================================
+function getRootHub(host) {
+    // exact match first (apex)
+    if (hubDomains[host]) return hubDomains[host];
+
+    // otherwise, find the longest matching suffix (subdomains)
+    const match = Object.keys(hubDomains)
+        .filter(root => host === root || host.endsWith('.' + root))
+        .sort((a, b) => b.length - a.length)[0];
+
+    return match ? hubDomains[match] : null;
+}
+
+const rootHub = getRootHub(currentHost) || {
+    hub:   '/', // <-- AJUSTADO: Ruta relativa a la raíz del dominio
+    email: 'hello@y49uil4r.com'
 };
 
 // ============================================================
@@ -173,10 +207,19 @@ document.getElementById('service-description').innerText = config.description;
 const ctaLink = document.getElementById('cta-link');
 ctaLink.className = `inline-flex items-center justify-center gap-2 text-white text-sm font-bold px-8 py-3 rounded-lg shadow-md transition-all mb-6 ${config.ctaBg} ${config.ctaShadow}`;
 document.getElementById('cta-text').innerText = config.cta;
-ctaLink.href = config.ctaLink || `https://${currentService.domain}`;
 
-// Report link
-document.getElementById('report-link').className = `inline-flex items-center gap-2 text-xs transition-colors ${config.linkColor}`;
+// For "live"/"beta" states open the service itself; otherwise point to the
+// root hub of the domain we're being served under.
+ctaLink.href = config.ctaLink || (
+    currentService.status === 'live' || currentService.status === 'beta'
+        ? `https://${currentService.domain}`
+        : rootHub.hub
+);
+
+// Report link — email depends on the root domain we're served under
+const reportLink = document.getElementById('report-link');
+reportLink.className = `inline-flex items-center gap-2 text-xs transition-colors ${config.linkColor}`;
+reportLink.href = `mailto:${rootHub.email}`;
 
 // License links
 document.getElementById('license-link').className = `transition-colors ${config.licenseColor}`;

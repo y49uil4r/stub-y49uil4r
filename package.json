@@ -5,8 +5,9 @@
   "private": true,
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
-    "build:js": "cp ./src/app.js ./dist/app.js",
-    "build": "npm run build:css && npm run build:js",
+    "build:js": "cp ./src/app.js ./dist/app.js && cp ./src/404.js ./dist/404.js",
+  "build:html": "cp ./404.html ./dist/404.html && cp ./index.html ./dist/index.html && cp ./_headers ./dist/_headers",
+  "build": "npm run build:css && npm run build:js && npm run build:html",
     "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
     "dev": "npm run build && npm run watch:css"
   },

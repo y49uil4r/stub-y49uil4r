@@ -20,11 +20,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS (compiled) -->
-    <link rel="stylesheet" href="dist/output.css">
+    <!-- Tailwind CSS (compiled) - SIN /dist/ -->
+    <link rel="stylesheet" href="/output.css">
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons (con defer) -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
 </head>
 <body class="bg-white text-slate-900 flex items-center justify-center min-h-screen p-4">
 
@@ -57,7 +57,7 @@
         </p>
 
         <!-- CTA Primary -->
-        <a href="https://y49uil4r.com"
+        <a id="cta-link" href="/"
            class="inline-flex items-center justify-center gap-2 bg-slate-700 text-white text-sm font-bold px-8 py-3 rounded-lg shadow-md shadow-slate-500/20 hover:bg-slate-800 transition-all mb-6">
             Back to the hub
             <span class="text-[10px]">↗</span>
@@ -65,26 +65,25 @@
 
         <!-- CTA Secondary -->
         <div class="flex items-center justify-center">
-            <a href="mailto:hello@y49uil4r.com"
+            <a id="report-link" href="mailto:hello@y49uil4r.com"
                class="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-slate-700 transition-colors">
                 <i data-lucide="mail" class="w-3 h-3"></i>
                 Report a broken link
             </a>
         </div>
 
-        <!-- Footer -->
+        <!-- Footer (Rutas relativas) -->
         <footer class="text-center text-[10px] text-slate-400 mt-16">
             <p>
-                © 2026 y49uil4r ·
-                <a href="https://y49uil4r.com/LICENSE" class="hover:text-slate-700 transition-colors">MIT</a> ·
-                <a href="https://y49uil4r.com/LICENSE-CONTENT" class="hover:text-slate-700 transition-colors">All Rights Reserved</a>
+                © 2026 y49uil4r · 
+                <a href="/LICENSE" class="hover:text-slate-700 transition-colors">MIT</a> · 
+                <a href="/LICENSE-CONTENT" class="hover:text-slate-700 transition-colors">All Rights Reserved</a>
             </p>
         </footer>
 
     </main>
 
-    <script>
-        lucide.createIcons();
-    </script>
+    <!-- JavaScript externo - SIN /dist/ -->
+    <script src="/404.js" defer></script>
 </body>
 </html>

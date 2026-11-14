@@ -2,8 +2,6 @@
 
 Generic stub page for services under development in the **y49uil4r** ecosystem.
 
-**Live:** [https://stub.y49uil4r.com](https://stub.y49uil4r.com)
-
 ---
 
 ## What is this?
@@ -15,10 +13,11 @@ It detects the current subdomain and displays the service name and domain dynami
 ## Features
 
 - **Generic** — one page for all services under development
-- **Dynamic** — detects the subdomain and shows the service name
+- **Dynamic** — detects the subdomain, shows the service name, and adapts the footer email/links.
 - **Minimalist** — no images, no slideshow, no columns
-- **Coherent** — same design as the hub (Inter + JetBrains Mono, slate + blue)
+- **Coherent** — same design as the hub (Inter + JetBrains Mono, slate + dynamic accent colors)
 - **Optimized** — Tailwind v4 build time, external JS
+- **Secure** — strict CSP, HSTS, and anti-sniffing headers via `_headers`.
 - **Prevents broken links** — no more 404s on unfinished services
 
 ## Ecosystem
@@ -83,7 +82,7 @@ git commit -m "chore: update Personal Website status to in-progress"
 git push origin main
 ```
 
-Cloudflare Pages will rebuild and deploy automatically.
+If you are using Cloudflare Workers CI/CD, it will rebuild and deploy automatically. Otherwise, run `npx wrangler deploy`.
 
 ### What changes visually
 
@@ -140,15 +139,19 @@ npm run build
 - **Framework:** Vanilla HTML, CSS, JavaScript
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (build time)
 - **Fonts:** [Inter](https://fonts.google.com/specimen/Inter), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)
-- **Hosting:** [Cloudflare Pages](https://pages.cloudflare.com/)
+- **Hosting:** [Cloudflare Workers](https://workers.cloudflare.com/) (Static Assets)
 
 ## Structure
 ```text
 stub-y49uil4r/
 ├── index.html                    # The stub page
+├── 404.html                      # Custom 404 error page
+├── _headers                      # Security headers (CSP, HSTS, etc.)
+├── wrangler.jsonc                # Cloudflare Workers configuration
 ├── src/
 │   ├── input.css                 # Tailwind directives
-│   └── app.js                    # JavaScript
+│   ├── app.js                    # Main JavaScript logic
+│   └── 404.js                    # Logic for the 404 page
 ├── dist/                         # Generated (gitignored)
 ├── package.json
 ├── .gitignore
@@ -156,6 +159,21 @@ stub-y49uil4r/
 ├── LICENSE-CONTENT               # All Rights Reserved (content)
 └── README.md
 ```
+
+## Security & Performance (Fast & Secure by Design)
+
+This project follows the **Fast & Secure by Design** principles:
+
+- **Strict Security Headers** (configured in `_headers`):
+  - Restrictive `Content-Security-Policy` (CSP).
+  - `Strict-Transport-Security` (HSTS) to force HTTPS.
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: DENY`
+  - `Referrer-Policy: strict-origin-when-cross-origin`
+  - `Permissions-Policy: interest-cohort=()`
+  - `Cross-Origin-Opener-Policy: same-site`
+  - `Cross-Origin-Resource-Policy: same-site`
+- **No inline code:** JavaScript is loaded externally to comply with the CSP.
 
 ## License
 
@@ -169,7 +187,6 @@ All personal and professional content is **All Rights Reserved**. See [LICENSE-C
 
 - **Email:** hello@y49uil4r.com
 - **GitHub:** [@y49uil4r](https://github.com/y49uil4r)
-- **Website:** [https://y49uil4r.com](https://y49uil4r.com)
 
 ---
 

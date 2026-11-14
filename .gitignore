@@ -89,6 +89,9 @@ target/
 node_modules/
 dist/
 build/
+dist/
+.wrangler/
+package-lock.json
 
 # Python
 vendor/

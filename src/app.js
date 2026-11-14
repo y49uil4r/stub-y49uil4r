@@ -221,9 +221,10 @@ const reportLink = document.getElementById('report-link');
 reportLink.className = `inline-flex items-center gap-2 text-xs transition-colors ${config.linkColor}`;
 reportLink.href = `mailto:${rootHub.email}`;
 
-// License links
+// License links & Author link (dynamic colors based on status)
 document.getElementById('license-link').className = `transition-colors ${config.licenseColor}`;
 document.getElementById('license-content-link').className = `transition-colors ${config.licenseColor}`;
+document.getElementById('author-link').className = `transition-colors ${config.licenseColor}`;
 
 // Domain
 document.getElementById('service-domain').innerText = currentHost;

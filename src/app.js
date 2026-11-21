@@ -19,11 +19,13 @@ const ecosystem = [
 // ============================================================
 const hubDomains = {
     'y49uil4r.com': {
-        hub:   '/', // <-- AJUSTADO: Ruta relativa a la raíz del dominio
+        domain: 'y49uil4r.com',
+        hub:   '/', 
         email: 'hello@y49uil4r.com'
     },
     'y49uil4r.dev': {
-        hub:   '/', // <-- AJUSTADO: Ruta relativa a la raíz del dominio
+        domain: 'y49uil4r.dev',
+        hub:   '/', 
         email: 'hello@y49uil4r.dev'
     }
 };
@@ -171,7 +173,8 @@ function getRootHub(host) {
 }
 
 const rootHub = getRootHub(currentHost) || {
-    hub:   '/', // <-- AJUSTADO: Ruta relativa a la raíz del dominio
+    domain: 'y49uil4r.com', // Fallback por defecto
+    hub:   '/',
     email: 'hello@y49uil4r.com'
 };
 
@@ -210,11 +213,19 @@ document.getElementById('cta-text').innerText = config.cta;
 
 // For "live"/"beta" states open the service itself; otherwise point to the
 // root hub of the domain we're being served under.
-ctaLink.href = config.ctaLink || (
-    currentService.status === 'live' || currentService.status === 'beta'
-        ? `https://${currentService.domain}`
-        : rootHub.hub
-);
+let ctaUrl = config.ctaLink;
+
+if (!ctaUrl) {
+    if (currentService.status === 'live' || currentService.status === 'beta') {
+        ctaUrl = `https://${currentService.domain}`;
+    } else {
+        // Construimos la URL absoluta hacia el dominio raíz (apex)
+        const protocol = window.location.protocol; // http o https
+        ctaUrl = `${protocol}//${rootHub.domain}/`;
+    }
+}
+
+ctaLink.href = ctaUrl;
 
 // Report link — email depends on the root domain we're served under
 const reportLink = document.getElementById('report-link');

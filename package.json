@@ -6,7 +6,7 @@
   "scripts": {
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
     "build:js": "cp ./src/app.js ./dist/app.js && cp ./src/404.js ./dist/404.js",
-    "build:static": "mkdir -p dist && cp ./index.html ./404.html ./_headers ./site.webmanifest ./favicon.ico ./favicon.svg ./favicon-96x96.png ./apple-touch-icon.png ./web-app-manifest-192x192.png ./web-app-manifest-512x512.png ./LICENSE ./LICENSE-CONTENT ./dist/",
+    "build:static": "mkdir -p dist && cp ./index.html ./404.html ./_headers ./site.webmanifest ./favicon.ico ./favicon.svg ./favicon-96x96.png ./apple-touch-icon.png ./web-app-manifest-192x192.png ./web-app-manifest-512x512.png ./ABOUT ./dist/",
     "build": "npm run build:static && npm run build:css && npm run build:js",
     "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
     "dev": "npm run build && npm run watch:css"

@@ -1,41 +1,35 @@
 // src/404.js
 
-// ============================================================
-// Root hub domains (mismo mapa que en el stub)
-// ============================================================
-const hubDomains = {
-    'y49uil4r.com': {
-        hub:   '/', // Apunta a la raíz
-        email: 'hello@y49uil4r.com'
-    },
-    'y49uil4r.dev': {
-        hub:   '/', // Apunta a la raíz
-        email: 'hello@y49uil4r.dev'
-    }
-};
-
 const currentHost = window.location.hostname;
+// Detectar TLD (.dev o .com)
+const currentTld = currentHost.endsWith('.dev') ? '.dev' : '.com';
 
-function getRootHub(host) {
-    if (hubDomains[host]) return hubDomains[host];
-    const match = Object.keys(hubDomains)
-        .filter(root => host === root || host.endsWith('.' + root))
-        .sort((a, b) => b.length - a.length)[0];
-    return match ? hubDomains[match] : null;
+// 1. Configurar Email de Reporte (CTA Secondary)
+const reportEmail = `report@y49uil4r${currentTld}`;
+const reportLink = document.getElementById('report-link');
+if (reportLink) {
+    reportLink.href = `mailto:${reportEmail}`;
 }
 
-const rootHub = getRootHub(currentHost) || {
-    hub:   '/', // Fallback local
-    email: 'hello@y49uil4r.com'
-};
+// 2. Configurar Enlace de Contacto del Footer
+const contactLink = document.getElementById('contact-link');
+if (contactLink) {
+    contactLink.href = `mailto:hello@y49uil4r${currentTld}`;
+}
 
+// 3. Configurar Enlace del Ecosistema del Footer
+const ecosystemLink = document.getElementById('ecosystem-link');
+if (ecosystemLink) {
+    ecosystemLink.href = `https://y49uil4r${currentTld}/`;
+}
 
-// Actualizar CTA y Enlaces principales
-document.getElementById('cta-link').href = rootHub.hub;
-document.getElementById('report-link').href = `mailto:${rootHub.email}`;
+// 4. El CTA principal siempre apunta a la raíz del dominio actual ("/")
+const ctaLink = document.getElementById('cta-link');
+if (ctaLink) {
+    ctaLink.href = "/";
+}
 
-
-// Inicializar iconos
+// 5. Inicializar iconos de Lucide
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();

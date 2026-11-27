@@ -9,9 +9,9 @@
 const ecosystem = [
     { domain: 'me.y49uil4r.com', name: 'Personal Website', status: 'planning' },
     { domain: 'port.y49uil4r.dev', name: 'Portfolio', status: 'planning' },
-    { domain: 'books.y49uil4r.dev', name: 'Books Library', status: 'in-progress' },
-    { domain: 'lab.y49uil4r.dev', name: 'Experiments', status: 'in-progress' },
-    { domain: 'status.lab-loc.dev', name: 'Status Dashboard', status: 'in-review' }
+    { domain: 'books.y49uil4r.dev', name: 'Books Library', status: 'planning' },
+    { domain: 'lab.y49uil4r.dev', name: 'Experiments', status: 'planning' },
+    { domain: 'status.lab-loc.dev', name: 'Status Dashboard', status: 'planning' }
 ];
 
 // ============================================================
@@ -21,12 +21,14 @@ const hubDomains = {
     'y49uil4r.com': {
         domain: 'y49uil4r.com',
         hub:   '/', 
-        email: 'hello@y49uil4r.com'
+        email: 'hello@y49uil4r.com',
+        reportEmail: 'report@y49uil4r.com'
     },
     'y49uil4r.dev': {
         domain: 'y49uil4r.dev',
         hub:   '/', 
-        email: 'hello@y49uil4r.dev'
+        email: 'hello@y49uil4r.dev',
+        reportEmail: 'report@y49uil4r.dev'
     }
 };
 
@@ -175,7 +177,8 @@ function getRootHub(host) {
 const rootHub = getRootHub(currentHost) || {
     domain: 'y49uil4r.com', // Fallback por defecto
     hub:   '/',
-    email: 'hello@y49uil4r.com'
+    email: 'hello@y49uil4r.com',
+    reportEmail: 'report@y49uil4r.com'
 };
 
 // ============================================================
@@ -230,18 +233,42 @@ ctaLink.href = ctaUrl;
 // Report link — email depends on the root domain we're served under
 const reportLink = document.getElementById('report-link');
 reportLink.className = `inline-flex items-center gap-2 text-xs transition-colors ${config.linkColor}`;
-reportLink.href = `mailto:${rootHub.email}`;
-
-// License links & Author link (dynamic colors based on status)
-document.getElementById('license-link').className = `transition-colors ${config.licenseColor}`;
-document.getElementById('license-content-link').className = `transition-colors ${config.licenseColor}`;
-document.getElementById('author-link').className = `transition-colors ${config.licenseColor}`;
+reportLink.href = `mailto:${rootHub.reportEmail}`;
 
 // Domain
 document.getElementById('service-domain').innerText = currentHost;
 
 // Page title
 document.getElementById('page-title').innerText = `${currentService.name} [ ${config.label} ]`;
+
+// ============================================================
+// Footer Configuration (Dynamic TLD)
+// ============================================================
+
+// Configurar el enlace al ecosistema (usa el dominio raíz detectado)
+const ecosystemLink = document.getElementById('footer-ecosystem-link');
+if (ecosystemLink) {
+    const protocol = window.location.protocol;
+    ecosystemLink.href = `${protocol}//${rootHub.domain}/`;
+    ecosystemLink.className = `transition-colors ${config.licenseColor}`;
+}
+
+// Configurar el enlace de contacto (usa el email del dominio raíz detectado)
+const contactLink = document.getElementById('footer-contact-link');
+if (contactLink) {
+    contactLink.href = `mailto:${rootHub.email}`;
+    contactLink.className = `transition-colors ${config.licenseColor}`;
+}
+
+// Si en el futuro vuelves a añadir estos IDs al HTML, se actualizarán aquí
+const licenseLink = document.getElementById('license-link');
+if (licenseLink) {
+    licenseLink.className = `transition-colors ${config.licenseColor}`;
+}
+const licenseContentLink = document.getElementById('license-content-link');
+if (licenseContentLink) {
+    licenseContentLink.className = `transition-colors ${config.licenseColor}`;
+}
 
 // ============================================================
 // Initialize Lucide icons

@@ -1,6 +1,6 @@
 # stub-y49uil4r
 
-Generic stub page for services under development in the **y49uil4r** ecosystem.
+Generic stub page for services under development in the **y49 ecosystem**.
 
 ---
 

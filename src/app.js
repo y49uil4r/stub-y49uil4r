@@ -90,41 +90,41 @@ const statusConfig = {
         linkColor: 'text-slate-400 hover:text-blue-600',
         licenseColor: 'text-slate-400 hover:text-blue-600'
     },
-    'beta': {
-        label: 'Beta',
-        icon: 'flask-conical',
-        badgeBg: 'bg-violet-50',
-        badgeText: 'text-violet-700',
-        dot: 'bg-violet-500',
-        dotPing: 'bg-violet-400',
-        iconBg: 'bg-violet-50',
-        iconColor: 'text-violet-600',
-        title: 'Service in beta',
-        description: 'This service is available in beta. Use it with caution.',
-        cta: 'Open beta',
+    'maintenance': {
+        label: 'Maintenance',
+        icon: 'wrench',
+        badgeBg: 'bg-indigo-50',
+        badgeText: 'text-indigo-700',
+        dot: 'bg-indigo-500',
+        dotPing: 'bg-indigo-400',
+        iconBg: 'bg-indigo-50',
+        iconColor: 'text-indigo-600',
+        title: 'Service under maintenance',
+        description: 'This service is temporarily unavailable while we perform scheduled maintenance. We will be back shortly.',
+        cta: 'Explore the hub',
         ctaLink: null,
-        ctaBg: 'bg-violet-600 hover:bg-violet-700',
-        ctaShadow: 'shadow-violet-500/20',
-        linkColor: 'text-slate-400 hover:text-violet-600',
-        licenseColor: 'text-slate-400 hover:text-violet-600'
+        ctaBg: 'bg-indigo-600 hover:bg-indigo-700',
+        ctaShadow: 'shadow-indigo-500/20',
+        linkColor: 'text-slate-400 hover:text-indigo-600',
+        licenseColor: 'text-slate-400 hover:text-indigo-600'
     },
-    'live': {
-        label: 'Live',
-        icon: 'check-circle',
-        badgeBg: 'bg-emerald-50',
-        badgeText: 'text-emerald-700',
-        dot: 'bg-emerald-500',
-        dotPing: 'bg-emerald-400',
-        iconBg: 'bg-emerald-50',
-        iconColor: 'text-emerald-600',
-        title: 'Service is live',
-        description: 'This service is available. Visit it below.',
-        cta: 'Open service',
+    'coming-soon': {
+        label: 'Coming Soon',
+        icon: 'rocket',
+        badgeBg: 'bg-sky-50',
+        badgeText: 'text-sky-700',
+        dot: 'bg-sky-500',
+        dotPing: 'bg-sky-400',
+        iconBg: 'bg-sky-50',
+        iconColor: 'text-sky-600',
+        title: 'Service launching soon',
+        description: 'This service is almost ready. Stay tuned for the official launch.',
+        cta: 'Explore the hub',
         ctaLink: null,
-        ctaBg: 'bg-emerald-600 hover:bg-emerald-700',
-        ctaShadow: 'shadow-emerald-500/20',
-        linkColor: 'text-slate-400 hover:text-emerald-600',
-        licenseColor: 'text-slate-400 hover:text-emerald-600'
+        ctaBg: 'bg-sky-600 hover:bg-sky-700',
+        ctaShadow: 'shadow-sky-500/20',
+        linkColor: 'text-slate-400 hover:text-sky-600',
+        licenseColor: 'text-slate-400 hover:text-sky-600'
     },
     'deprecated': {
         label: 'Deprecated',
@@ -245,7 +245,7 @@ document.getElementById('page-title').innerText = `${currentService.name} [ ${co
 // Footer Configuration (Dynamic TLD)
 // ============================================================
 
-// Configurar el enlace al ecosistema (usa el dominio raíz detectado)
+// Configure the link to the ecosystem (uses the detected root domain)
 const ecosystemLink = document.getElementById('footer-ecosystem-link');
 if (ecosystemLink) {
     const protocol = window.location.protocol;
@@ -253,21 +253,17 @@ if (ecosystemLink) {
     ecosystemLink.className = `transition-colors ${config.licenseColor}`;
 }
 
-// Configurar el enlace de contacto (usa el email del dominio raíz detectado)
+// Configure the "About y49 Ecosystem" link
+const aboutLink = document.getElementById('footer-about-link');
+if (aboutLink) {
+    aboutLink.className = `transition-colors ${config.licenseColor}`;
+}
+
+// Configure the contact link (uses the email from the detected root domain)
 const contactLink = document.getElementById('footer-contact-link');
 if (contactLink) {
     contactLink.href = `mailto:${rootHub.email}`;
     contactLink.className = `transition-colors ${config.licenseColor}`;
-}
-
-// Si en el futuro vuelves a añadir estos IDs al HTML, se actualizarán aquí
-const licenseLink = document.getElementById('license-link');
-if (licenseLink) {
-    licenseLink.className = `transition-colors ${config.licenseColor}`;
-}
-const licenseContentLink = document.getElementById('license-content-link');
-if (licenseContentLink) {
-    licenseContentLink.className = `transition-colors ${config.licenseColor}`;
 }
 
 // ============================================================

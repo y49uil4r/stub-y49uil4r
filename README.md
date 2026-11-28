@@ -41,7 +41,8 @@ Each service in the ecosystem has a **status** that determines how it is display
 | `planning` | Slate | `drafting-compass` | The service is planning but work hasn't started |
 | `in-progress` | Amber | `hammer` | The service is being actively built |
 | `in-review` | Blue | `eye` | The service is built and being validated |
-| `live` | Emerald | `check-circle` | The service is publicly available |
+| `maintenance` | indigo | `wrench` | The service is under maintenance |
+| `coming-soon` | sky | `rocket` | The service is launching soon |
 | `deprecated` | Rose | `archive` | The service has been retired |
 
 ### Where to change it
@@ -156,6 +157,7 @@ stub-y49uil4r/
 ├── package.json
 ├── .gitignore
 ├── LICENSE                       # MIT (code)
+├── ABOUT                         # Description of y49 Ecosystem
 ├── LICENSE-CONTENT               # All Rights Reserved (content)
 └── README.md
 ```

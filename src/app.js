@@ -267,6 +267,14 @@ if (contactLink) {
     contactLink.className = `transition-colors ${config.licenseColor}`;
 }
 
+// Configure the security.txt link (uses the detected root domain)
+const securityLink = document.getElementById('footer-security-link');
+if (securityLink) {
+    const protocol = window.location.protocol;
+    securityLink.href = `${protocol}//${rootHub.domain}/.well-known/security.txt`;
+    securityLink.className = `transition-colors ${config.licenseColor}`;
+}
+
 // ============================================================
 // Initialize Lucide icons
 // ============================================================

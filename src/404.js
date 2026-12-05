@@ -23,13 +23,19 @@ if (ecosystemLink) {
     ecosystemLink.href = `https://y49uil4r${currentTld}/`;
 }
 
-// 4. El CTA principal siempre apunta a la raíz del dominio actual ("/")
+// 4. Configurar Enlace de Seguridad (security.txt)
+const securityLink = document.getElementById('security-link');
+if (securityLink) {
+    securityLink.href = `https://y49uil4r${currentTld}/.well-known/security.txt`;
+}
+
+// 5. El CTA principal siempre apunta a la raíz del dominio actual ("/")
 const ctaLink = document.getElementById('cta-link');
 if (ctaLink) {
     ctaLink.href = "/";
 }
 
-// 5. Inicializar iconos de Lucide
+// 6. Inicializar iconos de Lucide
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();

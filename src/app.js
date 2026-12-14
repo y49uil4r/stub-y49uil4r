@@ -10,9 +10,11 @@ const ecosystem = [
     { domain: 'me.y49uil4r.com', name: 'About me', icon: 'user' },
     { domain: 'port.y49uil4r.dev', name: 'Portfolio', icon: 'briefcase' },
     { domain: 'books.y49uil4r.dev', name: 'My Books', icon: 'book-open' },
-    { domain: 'lab.y49uil4r.dev', name: 'y49.Lab', icon: 'flask-conical' },
     { domain: 'notes.y49uil4r.com', name: 'Notes', icon: 'notebook-text' },
-    { domain: 'status.y49uil4r.dev', name: 'System Health', icon: 'activity' }
+    { domain: 'github.com/orgs/y49-lab', name: 'Lab', icon: 'flask-conical' },
+    { domain: 'github.com/orgs/y49-lab/discussions/', name: 'Discussions', icon: 'messages-square'},
+    { domain: 'toolbox.y49uil4r.dev', name: 'Toolbox', icon: 'wrench'},
+    { domain: 'status.y49uil4r.dev', name: 'System Health', icon: 'activity'}
 ];
 
 // ============================================================

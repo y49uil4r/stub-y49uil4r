@@ -187,7 +187,7 @@ All personal and professional content is **All Rights Reserved**. See [LICENSE-C
 
 ## Contact
 
-- **Email:** hello@y49uil4r.com
+- **Email:** me@y49uil4r.com
 - **GitHub:** [@y49uil4r](https://github.com/y49uil4r)
 
 ---
